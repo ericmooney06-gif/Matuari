@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATUARI — Kickboksen met Thaise Invloeden Amsterdam</title>
+  <meta name="description" content="MATUARI — Kickboksen met Thaise invloeden, met eerbied, traditie en respect, in het hart van Amsterdam. Opgericht door John Tulis." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --black: #0f0f0f;
+      --black-soft: #161616;
+      --black-card: #1a1a1a;
+      --gold: #c9a84c;
+      --gold-bright: #e3c873;
+      --red: #7a1f1f;
+      --red-bright: #9c2a2a;
+      --cream: #f4efe2;
+      --cream-dim: #c9c3b4;
+      --border: rgba(201, 168, 76, 0.25);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .cinzel {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { position: relative; }
+
+    /* ---------- Section headings & ornaments ---------- */
+    .section-head { text-align: center; margin-bottom: 56px; }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      text-transform: uppercase;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      color: var(--gold);
+      margin: 14px 0 0;
+      font-size: 1.1rem;
+      opacity: 0.85;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      height: 1px;
+      width: 70px;
+      background: linear-gradient(to var(--dir, right), transparent, var(--gold));
+    }
+    .ornament::before { --dir: left; }
+
+    .divider {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.4rem;
+      letter-spacing: 1rem;
+      padding: 12px 0 0;
+      opacity: 0.7;
+    }
+
+    /* ---------- Navbar ---------- */
+    header.nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: rgba(15, 15, 15, 0.4);
+      backdrop-filter: blur(6px);
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    header.nav.scrolled {
+      background: rgba(12, 12, 12, 0.92);
+      padding: 12px 32px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--cream);
+      letter-spacing: 0.22em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo span { color: var(--gold); }
+    .logo .mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo .mark img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    nav.links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav.links a {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--cream-dim);
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+    nav.links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    nav.links a:hover { color: var(--gold); }
+    nav.links a:hover::after { width: 100%; }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .menu-toggle span {
+      width: 26px; height: 2px;
+      background: var(--gold);
+      transition: 0.3s;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      padding: 16px 40px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.35s ease, transform 0.25s ease, box-shadow 0.35s ease;
+      z-index: 1;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+      z-index: -1;
+    }
+    .btn:hover { color: var(--black); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,168,76,0.25); }
+    .btn:hover::before { transform: scaleX(1); }
+
+    .btn.solid {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .btn.solid::before { background: var(--gold-bright); }
+    .btn.solid:hover { color: var(--black); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(15,15,15,0.55) 0%, rgba(15,15,15,0.78) 60%, rgba(15,15,15,0.98) 100%),
+        radial-gradient(circle at 50% 30%, rgba(122,31,31,0.35), transparent 60%),
+        url('images/hero-action.webp');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 120px 20px 80px;
+    }
+
+    .hero-inner { max-width: 860px; animation: fadeUp 1.2s ease both; }
+
+    .hero .kicker {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.5em;
+      font-size: 0.8rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      padding-left: 0.5em;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 13vw, 9rem);
+      line-height: 0.95;
+      color: var(--cream);
+      letter-spacing: 0.12em;
+      font-weight: 900;
+      text-shadow: 0 6px 40px rgba(0,0,0,0.7);
+    }
+    .hero h1 .glow { color: var(--gold); }
+
+    .hero .tagline {
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      color: var(--cream-dim);
+      margin: 28px auto 40px;
+      max-width: 620px;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .hero-orn {
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin: 0 0 30px;
+      letter-spacing: 0.6rem;
+      opacity: 0.85;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px; left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      animation: bob 2s ease-in-out infinite;
+    }
+
+    /* ---------- Generic section padding ---------- */
+    .pad { padding: 110px 0; }
+    .bg-soft { background: var(--black-soft); }
+    .bg-darker {
+      background:
+        linear-gradient(rgba(15,15,15,0.96), rgba(15,15,15,0.96)),
+        radial-gradient(circle at 80% 20%, rgba(122,31,31,0.18), transparent 50%);
+    }
+
+    /* ---------- Over ons ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .about-wrap {
+      text-align: left;
+    }
+    .about-wrap .lead {
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      color: var(--cream);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .about-wrap .lead strong { color: var(--gold); font-weight: 700; }
+    .about-wrap p { color: var(--cream-dim); font-size: 1.05rem; }
+    .founder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 34px;
+      padding: 12px 26px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: rgba(201,168,76,0.04);
+    }
+    .about-photo img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--gold);
+      filter: grayscale(10%) contrast(1.05);
+      transition: filter 0.4s ease, transform 0.5s ease;
+    }
+    .about-photo:hover img {
+      filter: grayscale(0%) contrast(1.05);
+      transform: scale(1.015);
+    }
+    .about-photo .caption {
+      margin-top: 16px;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+    @media (max-width: 880px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ---------- Trainers ---------- */
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+    }
+    .trainer-grid.single {
+      grid-template-columns: 1fr;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .trainer-card {
+      background: var(--black-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+      position: relative;
+    }
+    .trainer-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      pointer-events: none;
+      transition: border-color 0.4s ease;
+    }
+    .trainer-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: var(--gold);
+    }
+    .trainer-photo {
+      height: 380px;
+      filter: grayscale(100%) contrast(1.05);
+      background-size: cover;
+      background-position: center top;
+      transition: filter 0.5s ease, transform 0.6s ease;
+      position: relative;
+    }
+    .trainer-photo::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(15,15,15,0.85));
+    }
+    .trainer-card:hover .trainer-photo {
+      filter: grayscale(20%) contrast(1.05);
+      transform: scale(1.04);
+    }
+    .trainer-body { padding: 28px 28px 34px; text-align: center; }
+    .trainer-body h3 { font-size: 1.5rem; color: var(--cream); margin-bottom: 6px; }
+    .trainer-body .role {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .trainer-body p { color: var(--cream-dim); font-size: 0.98rem; }
+
+    /* ---------- Rooster & Locatie ---------- */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+    .schedule-box h3 { font-size: 1.4rem; color: var(--cream); margin-bottom: 24px; }
+    .day-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.015);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .day-row:hover { background: rgba(201,168,76,0.07); transform: translateX(4px); }
+    .day-row .day {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .day-row .time {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--cream);
+    }
+    .loc-note {
+      margin-top: 22px;
+      font-style: italic;
+      color: var(--cream-dim);
+      font-size: 0.95rem;
+    }
+    .loc-note::before { content: "❧ "; color: var(--gold); }
+    .address {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .address .label {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .address p { color: var(--cream); font-size: 1.05rem; margin-top: 4px; }
+
+    .map-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      border: 1px solid var(--gold);
+      filter: grayscale(40%) contrast(1.1);
+      transition: filter 0.4s ease;
+    }
+    .map-frame:hover { filter: grayscale(0%); }
+
+    /* ---------- Lidmaatschap ---------- */
+    .price-card {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--black-card);
+      border: 1px solid var(--gold);
+      padding: 0 0 40px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .price-card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+    .price-card .crown {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: var(--black);
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 12px;
+    }
+    .price-card .amount {
+      font-family: 'Cinzel', serif;
+      font-size: 4rem;
+      color: var(--gold);
+      font-weight: 800;
+      margin-top: 34px;
+      line-height: 1;
+    }
+    .price-card .amount sup { font-size: 1.6rem; vertical-align: super; }
+    .price-card .per {
+      color: var(--cream-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+    .price-card .freq {
+      color: var(--cream);
+      font-size: 1.05rem;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+    .price-card ul {
+      list-style: none;
+      margin: 30px auto 36px;
+      max-width: 300px;
+      text-align: left;
+    }
+    .price-card li {
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      color: var(--cream-dim);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .price-card li::before { content: "✦"; color: var(--gold); font-size: 0.85rem; }
+    .price-card li:last-child { border-bottom: none; }
+
+    /* ---------- Contact ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .contact-intro p { color: var(--cream-dim); margin-bottom: 22px; font-size: 1.05rem; }
+    .contact-intro .email-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: color 0.3s ease;
+    }
+    .contact-intro .email-line:hover { color: var(--gold-bright); }
+    .contact-intro .closing {
+      margin-top: 28px;
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    form .field { margin-bottom: 22px; }
+    form label {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    form input, form textarea {
+      width: 100%;
+      background: var(--black-soft);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 14px 16px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      resize: vertical;
+    }
+    form input:focus, form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+    form textarea { min-height: 130px; }
+    form .btn { width: 100%; border: none; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid var(--border);
+      padding: 50px 0 36px;
+      text-align: center;
+    }
+    footer .logo { justify-content: center; margin-bottom: 18px; }
+    footer .foot-orn { color: var(--gold); letter-spacing: 0.6rem; margin-bottom: 18px; opacity: 0.7; }
+    footer p { color: var(--cream-dim); font-size: 0.88rem; }
+    footer .foot-links { margin: 16px 0; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+    footer .foot-links a { font-size: 0.82rem; color: var(--cream-dim); letter-spacing: 0.08em; transition: color 0.3s; }
+    footer .foot-links a:hover { color: var(--gold); }
+    footer .copy { margin-top: 18px; font-size: 0.78rem; opacity: 0.6; }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    @keyframes bob { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 880px) {
+      .trainer-grid, .schedule-grid, .contact-grid { grid-template-columns: 1fr; }
+      .map-frame { min-height: 300px; }
+      .hero { background-attachment: scroll; }
+
+      .menu-toggle { display: flex; }
+      nav.links {
+        position: fixed;
+        top: 0; right: 0;
+        height: 100vh;
+        width: min(76vw, 320px);
+        flex-direction: column;
+        justify-content: center;
+        gap: 36px;
+        background: rgba(10,10,10,0.98);
+        border-left: 1px solid var(--border);
+        transform: translateX(100%);
+        transition: transform 0.4s ease;
+        backdrop-filter: blur(8px);
+      }
+      nav.links.open { transform: translateX(0); }
+      nav.links a { font-size: 1rem; }
+    }
+
+    @media (max-width: 520px) {
+      .pad { padding: 80px 0; }
+      header.nav { padding: 14px 20px; }
+      .btn { padding: 14px 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="navbar">
+    <a href="#hero" class="logo"><span class="mark"><img src="images/logo.png" alt="Matuari logo" /></span><span class="word">MATU<span>ARI</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navLinks">
+      <a href="#over">Over ons</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#rooster">Rooster</a>
+      <a href="#lidmaatschap">Lidmaatschap</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="kicker">Kickboksen · Amsterdam</div>
+      <div class="hero-orn">❧ ✦ ❧</div>
+      <h1>MATU<span class="glow">ARI</span></h1>
+      <p class="tagline">Kickboksen met Thaise invloeden, met eerbied, traditie en respect — in het hart van Amsterdam</p>
+      <a href="#contact" class="btn solid">Plan je proefles</a>
+    </div>
+    <div class="scroll-hint">Scroll ↓</div>
+  </section>
+
+  <!-- ============ OVER ONS ============ -->
+  <section class="pad bg-soft" id="over">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Over Matuari</h2>
+        <div class="ornament">✦</div>
+      </div>
+      <div class="about-grid">
+        <div class="about-wrap reveal">
+          <p class="lead">Bij <strong>MATUARI</strong> is kickboksen met Thaise invloeden, waar eerbied, traditie, respect, vriendschap en sportiviteit voorop staat, zowel recreatief als wedstrijdgericht heel goed veilig te beoefenen!</p>
+          <p>Onze school is gebouwd op de fundamenten van de eeuwenoude Thaise vechtkunst. We dragen de cultuur, de rituelen en de discipline van het kickboksen met trots over op iedere generatie sporters die door onze deuren stapt — van de eerste stap op de mat tot in de ring.</p>
+          <div class="founder-badge">✦ Opgericht door John Tulis</div>
+        </div>
+        <div class="about-photo reveal">
+          <img src="images/team.webp" alt="Het team van Matuari met behaalde prijzen" />
+          <div class="caption">❧ Onze gemeenschap ❧</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">❧ ✦ ❧</div>
+
+  <!-- ============ TRAINERS ============ -->
+  <section class="pad" id="trainers">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Onze Trainers</h2>
+        <div class="ornament">Meesters van de kunst</div>
+      </div>
+      <div class="trainer-grid single">
+        <article class="trainer-card reveal">
+          <div class="trainer-photo" style="background-image:url('https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="trainer-body">
+            <h3>Christian Tulis</h3>
+            <span class="role">Hoofdleraar Kickboksen</span>
+            <p>Rijkserkende leraar en 14e Khan (Ajarn), behaald in Thailand. Opleider van kampioenen en wedstrijdsporters, met een diepe toewijding aan techniek én traditie.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">❧ ✦ ❧</div>
+
+  <!-- ============ ROOSTER & LOCATIE ============ -->
+  <section class="pad bg-darker" id="rooster">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Rooster &amp; Locatie</h2>
+        <div class="ornament">✦</div>
+      </div>
+      <div class="schedule-grid">
+        <div class="schedule-box reveal">
+          <h3>Trainingstijden</h3>
+          <div class="day-row">
+            <span class="day">Dinsdag</span>
+            <span class="time">19:00 – 20:00</span>
+          </div>
+          <div class="day-row">
+            <span class="day">Donderdag</span>
+            <span class="time">18:30 – 19:30</span>
+          </div>
+          <p class="loc-note">Beginners en gevorderden welkom</p>
+          <div class="address">
+            <span class="label">Locatie</span>
+            <p>Hengelstraat 100<br />Amsterdam Oost</p>
+          </div>
+        </div>
+        <div class="reveal" style="display:flex;">
+          <iframe
+            class="map-frame"
+            title="Kaart Hengelstraat 100, Amsterdam"
+            src="https://www.google.com/maps?q=Hengelstraat+100,+Amsterdam&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">❧ ✦ ❧</div>
+
+  <!-- ============ LIDMAATSCHAP ============ -->
+  <section class="pad bg-soft" id="lidmaatschap">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Lidmaatschap</h2>
+        <div class="ornament">Eén plan, volledige toewijding</div>
+      </div>
+      <div class="price-card reveal">
+        <div class="crown">✦ Onbeperkt trainen ✦</div>
+        <div class="amount"><sup>€</sup>35</div>
+        <div class="per">per maand</div>
+        <div class="freq">2× training per week</div>
+        <ul>
+          <li>Professionele begeleiding</li>
+          <li>Trainen in kleine groepen</li>
+          <li>Geschikt voor alle niveaus</li>
+          <li>Authentieke Thaise techniek &amp; cultuur</li>
+          <li>Recreatief én wedstrijdgericht</li>
+        </ul>
+        <a href="#contact" class="btn solid">Schrijf je in</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">❧ ✦ ❧</div>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="pad" id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Contact</h2>
+        <div class="ornament">Zet de eerste stap</div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-intro reveal">
+          <p>Klaar om kennis te maken met kickboksen bij Matuari? Plan je proefles of stel je vraag — we helpen je graag op weg, of je nu net begint of al jaren traint.</p>
+          <a class="email-line" href="mailto:matuaria@gmail.com">✉ matuaria@gmail.com</a>
+          <p class="closing">Tot snel op de mat. Met eerbied en respect — team Matuari. 🙏</p>
+        </div>
+        <form class="reveal" action="mailto:matuaria@gmail.com" method="post" enctype="text/plain">
+          <div class="field">
+            <label for="naam">Naam</label>
+            <input type="text" id="naam" name="naam" placeholder="Je naam" required />
+          </div>
+          <div class="field">
+            <label for="email">E-mailadres</label>
+            <input type="email" id="email" name="email" placeholder="jij@voorbeeld.nl" required />
+          </div>
+          <div class="field">
+            <label for="bericht">Bericht</label>
+            <textarea id="bericht" name="bericht" placeholder="Vertel ons waar je mee kunnen helpen..." required></textarea>
+          </div>
+          <button type="submit" class="btn solid">Verstuur bericht</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="logo"><span class="mark"><img src="images/logo.png" alt="Matuari logo" /></span><span class="word">MATU<span>ARI</span></span></div>
+      <div class="foot-orn">❧ ✦ ❧</div>
+      <p>Kickboksen met Thaise invloeden — Amsterdam Oost</p>
+      <div class="foot-links">
+        <a href="#over">Over ons</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#rooster">Rooster</a>
+        <a href="#lidmaatschap">Lidmaatschap</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p>Hengelstraat 100, Amsterdam Oost · matuaria@gmail.com</p>
+      <p class="copy">© <span id="year"></span> Matuari Kickboksen. Alle rechten voorbehouden.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky nav style on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => navLinks.classList.remove('open'))
+    );
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
